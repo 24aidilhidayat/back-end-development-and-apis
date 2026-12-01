@@ -16,6 +16,19 @@ app.get("/", (_req, res) => {
 // Do not change code below this line
 
 const PORT = 8000;
+
+app.get("/api", (req, res) => {
+  const now = new Date();
+  res.json({ unix: now.getTime(), utc: now.toUTCString() });
+});
+
+app.get("/api/:date", (req, res) => {
+  const dateParam = req.params.date;
+  const date = /^\d+$/.test(dateParam) ? new Date(parseInt(dateParam)) : new Date(dateParam);
+  if (date.toString() === "Invalid Date") return res.json({ error: "Invalid Date" });
+  res.json({ unix: date.getTime(), utc: date.toUTCString() });
+});
+
 const listener = app.listen(PORT, function () {
   console.log("Your app is listening on port " + listener.address().port);
 });
